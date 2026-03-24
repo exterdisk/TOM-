@@ -1,0 +1,142 @@
+:root {
+  --bg: #efefef;
+  --panel: #f6f6f6;
+  --line: #1f3de5;
+  --accent: #2f77ff;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: #111;
+}
+
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clock {
+  font-size: 42px;
+  letter-spacing: 1px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid #d2d2d2;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  gap: 8px 14px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  gap: 4px;
+}
+
+input {
+  padding: 4px;
+  font-size: 15px;
+}
+
+h1, h2 {
+  margin: 4px 0 8px;
+}
+
+.preview {
+  min-height: 200px;
+}
+
+svg {
+  width: 100%;
+  height: auto;
+  background: #f3f3f3;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  border: 1px solid #999;
+  background: #fff;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--accent);
+  color: white;
+  border-color: #145be0;
+}
+
+#paramDialog {
+  border: 1px solid #888;
+  padding: 0;
+  width: min(700px, 92vw);
+}
+
+.dialog-content {
+  padding: 14px;
+}
+
+.dialog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.report pre {
+  background: white;
+  border: 1px solid #ccc;
+  padding: 14px;
+  font-family: "Courier New", monospace;
+  white-space: pre-wrap;
+}
+
+.hidden {
+  display: none;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  main, #paramDialog {
+    display: none;
+  }
+
+  #reportSection {
+    display: block !important;
+    border: none;
+  }
+
+  #reportSection button {
+    display: none;
+  }
+}

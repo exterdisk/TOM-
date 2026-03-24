@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontrola žeriavovej dráhy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>KONFIGURÁCIA</h1>
+      <div id="clock" class="clock"></div>
+    </header>
+
+    <section class="panel config-grid">
+      <label>Počet stožiarov A <input id="countA" type="number" min="2" max="20" value="5" /></label>
+      <label>Počet stožiarov B <input id="countB" type="number" min="2" max="20" value="5" /></label>
+      <label>Vzdialenosť stožiarov A [mm] <input id="distA" type="number" min="100" value="3000" /></label>
+      <label>Vzdialenosť stožiarov B [mm] <input id="distB" type="number" min="100" value="3000" /></label>
+      <label>Zameral <input id="measuredBy" type="text" value="Ing. Ladislav Ďurdík" /></label>
+      <label>Spracoval <input id="processedBy" type="text" value="Ing. Ladislav Ďurdík" /></label>
+      <label>Dátum zamerania <input id="measuredDate" type="date" /></label>
+      <label>Dátum spracovania <input id="processedDate" type="date" /></label>
+      <label>Kraj <input id="region" type="text" placeholder="Trenčiansky" /></label>
+      <label>Okres <input id="district" type="text" placeholder="Považská Bystrica" /></label>
+      <label>Zákazka č. <input id="jobNo" type="text" /></label>
+      <label>Akcia <input id="action" type="text" /></label>
+    </section>
+
+    <section class="panel">
+      <h2>POMERY SMEROVÉ</h2>
+      <div id="horizontalPreview" class="preview"></div>
+    </section>
+
+    <section class="panel">
+      <h2>POMERY VÝŠKOVÉ</h2>
+      <div id="verticalPreview" class="preview"></div>
+    </section>
+
+    <section class="actions">
+      <button id="openParams" class="primary">Uložiť / Tlačiť</button>
+    </section>
+  </main>
+
+  <dialog id="paramDialog">
+    <form method="dialog" class="dialog-content">
+      <h3>PARAMETRE PRED GENEROVANÍM VÝKRESU</h3>
+      <div class="dialog-grid">
+        <label>Max. bočná odchýlka [mm] <input id="tolHorizontal" type="number" value="3" min="0" /></label>
+        <label>Max. výšková odchýlka [mm] <input id="tolVertical" type="number" value="5" min="0" /></label>
+        <label>Max. rozchod [mm] <input id="tolGauge" type="number" value="10" min="0" /></label>
+      </div>
+      <p class="hint">Tento krok simuluje tvoju „medzitabuľku“ pred výstupom.</p>
+      <div class="dialog-actions">
+        <button value="cancel">Zrušiť</button>
+        <button id="generateBtn" value="default" class="primary">Generovať výkres + technickú správu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <section id="reportSection" class="report hidden panel">
+    <h2>TECHNICKÁ SPRÁVA</h2>
+    <pre id="reportOutput"></pre>
+    <div class="actions">
+      <button id="printReport" class="primary">Tlačiť / Uložiť do PDF</button>
+    </div>
+  </section>
+
+  <template id="lineTemplate">
+    <svg viewBox="0 0 1200 180" aria-label="náhľad trate"></svg>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
